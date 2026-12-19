@@ -1,0 +1,772 @@
+[role='tabpanel'][hidden] {
+  display: none !important;
+}
+header.reading {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: clamp(22px, 3vw, 52px);
+  align-self: stretch;
+}
+.view-tabs button {
+  position: relative;
+  height: 100%;
+  padding: 0 16px;
+  border-radius: 0;
+  font-weight: 610;
+}
+.view-tabs button:hover:not(:disabled) {
+  background: transparent;
+  color: var(--primary);
+}
+.view-tabs button[aria-selected='true'] {
+  color: var(--primary);
+  font-weight: 700;
+}
+.view-tabs button[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 7px;
+  right: 7px;
+  background: var(--primary);
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.tutorial {
+  display: grid;
+  grid-template-columns: 258px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1230px;
+  margin: auto;
+  padding: 28px var(--pad) 48px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.15px;
+}
+.tutorial-index,
+.lesson {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 3px 9px #23407905;
+}
+.tutorial-index {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100dvh - 116px);
+  overflow: auto;
+  padding: 22px 15px 18px;
+  scrollbar-width: thin;
+}
+.index-label {
+  font-size: 18px;
+  font-weight: 730;
+  margin: 0 6px 17px;
+  letter-spacing: -0.6px;
+}
+.index-toggle {
+  display: none;
+}
+.tutorial-index .searchbox {
+  height: 39px;
+  padding-right: 4px;
+}
+.tutorial-index .searchbox input {
+  padding: 0 8px;
+}
+.lesson-group {
+  margin-top: 20px;
+}
+.lesson-group h3 {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 650;
+  margin: 0 0 6px 11px;
+}
+.lesson-group button {
+  height: 39px;
+  gap: 11px;
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 11px;
+  font-size: 14px;
+}
+.lesson-group button[aria-current='page'] {
+  color: var(--primary);
+  background: var(--faint);
+  font-weight: 700;
+}
+.match-count {
+  color: var(--sub);
+  line-height: 1.6;
+  margin: 16px 5px 0;
+  font-size: 13px;
+}
+.lesson {
+  padding: 32px clamp(24px, 3.2vw, 46px) 20px;
+  font-size: 15px;
+}
+.lesson-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 670;
+  color: var(--primary);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.lesson-kicker span {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 580;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lesson h1 {
+  font-size: clamp(23px, 2.3vw, 30px);
+  letter-spacing: -1.15px;
+  line-height: 1.28;
+  white-space: normal;
+  outline: none;
+  overflow: visible;
+}
+.lesson p,
+.lesson td {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.76;
+  letter-spacing: -0.12px;
+}
+.lesson .lesson-lead {
+  font-size: 16px;
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.lesson-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 28px 0 17px;
+}
+.lesson h2,
+.lesson caption {
+  font-size: 19px;
+  font-weight: 730;
+  letter-spacing: -0.55px;
+}
+.lesson .open-example {
+  font-size: 13px;
+  color: var(--primary);
+  background: var(--faint);
+  gap: 6px;
+  padding: 0 11px;
+}
+.lesson-steps {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+  display: grid;
+  gap: 23px;
+}
+.lesson-steps li {
+  display: flex;
+  gap: 14px;
+}
+.lesson-steps li > span {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  min-width: 26px;
+  color: var(--primary);
+  background: var(--faint);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lesson-steps h3 {
+  font-size: 16px;
+  line-height: 1.58;
+  margin: 0 0 5px;
+  letter-spacing: -0.32px;
+}
+.lesson code {
+  font:
+    560 0.91em Inter,
+    Pretendard,
+    sans-serif;
+  letter-spacing: -0.1px;
+  color: var(--text);
+  border: 1px solid var(--line2);
+  background: var(--hover);
+  border-radius: 5px;
+  padding: 1px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.lesson-tip {
+  display: flex;
+  gap: 10px;
+  background: var(--faint);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 27px;
+  color: var(--primary);
+}
+.lesson-tip svg {
+  margin-top: 3px;
+}
+.lesson-tip p {
+  font-size: 14px;
+}
+.lesson table {
+  table-layout: fixed;
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  margin: 32px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.lesson caption {
+  text-align: left;
+  margin-bottom: 13px;
+}
+.lesson th {
+  width: 30%;
+  background: var(--hover);
+  font-weight: 610;
+}
+.lesson th,
+.lesson td {
+  line-height: 1.7;
+  padding: 11px 15px;
+  font-size: 14px;
+}
+.lesson tr + tr > * {
+  border-top: 1px solid var(--line2);
+}
+.lesson-links {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  font-size: 14px;
+}
+.lesson-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.lesson-links details {
+  min-width: 0;
+}
+.lesson-links summary {
+  cursor: pointer;
+}
+.lesson-links pre {
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  background: var(--hover);
+  margin-top: 10px;
+  white-space: pre-wrap;
+  word-break: normal;
+  font:
+    12px/1.6 Jet,
+    monospace;
+}
+.lesson-pager {
+  border-top: 1px solid var(--line);
+  margin-top: 28px;
+  display: flex;
+  gap: 6px;
+  padding-top: 16px;
+}
+.lesson-pager button {
+  height: auto;
+  min-height: 56px;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.3;
+  font-weight: 650;
+  gap: 10px;
+}
+.lesson-pager small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 530;
+  margin-bottom: 4px;
+}
+.lesson-pager .right {
+  text-align: right;
+  color: var(--primary);
+}
+.practice {
+  margin-top: 24px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+}
+.practice-title,
+.practice-note,
+.mode-heading,
+.practice-flow,
+.depth-reading,
+.practice-range {
+  display: flex;
+  align-items: center;
+}
+.practice-title {
+  padding: 14px 20px;
+  gap: 8px;
+  color: var(--primary);
+  background: var(--faint);
+}
+.practice-title b {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.practice-title span {
+  color: var(--text2);
+  font-size: 13.5px;
+  padding-left: 7px;
+  line-height: 1.5;
+}
+.practice-grid {
+  display: grid;
+  grid-template-columns: minmax(255px, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: 28px;
+  padding: 12px 20px 2px;
+}
+.practice-grid.compare-pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-top: 18px;
+}
+.practice-controls {
+  min-width: 0;
+  padding: 2px 0 10px 3px;
+}
+.mode-heading {
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.mode-heading .art {
+  width: 76px;
+}
+.mode-heading .seg {
+  flex: 1;
+}
+.practice-controls .seg button {
+  height: 28px;
+  font-size: 13px;
+}
+.depth-reading {
+  font-size: 14px;
+  gap: 6px;
+  font-weight: 620;
+}
+.depth-reading output {
+  color: var(--primary);
+  margin-left: auto;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.depth-reading button {
+  height: 24px;
+  width: 24px;
+  color: var(--sub);
+}
+.practice-controls input[type='range'] {
+  margin: 12px 0 10px;
+}
+.practice-range {
+  justify-content: space-between;
+  color: var(--sub);
+  font-size: 11px;
+}
+.practice-controls pre {
+  margin-top: 18px;
+  border-radius: 8px;
+  color: #e7ebfb;
+  background: var(--editor);
+  font:
+    13px/1.7 Jet,
+    monospace;
+  white-space: pre-wrap;
+  word-break: normal;
+  padding: 11px 15px;
+}
+.practice-controls pre span {
+  color: #9cc1ff;
+}
+.practice-controls pre b {
+  color: #ffcf80;
+  font-weight: 500;
+}
+.practice-flow {
+  gap: 9px;
+  justify-content: center;
+  margin: 6px 0 12px;
+}
+.practice-flow > div {
+  cursor: grab;
+  user-select: none;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  border: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  padding: 8px 0 10px;
+}
+.practice-flow > div:hover {
+  background: var(--hover);
+  border-color: var(--primary);
+}
+.practice-flow .art {
+  width: 88px;
+}
+.practice-controls > .outline {
+  width: 100%;
+  font-size: 13px;
+}
+.practice-controls p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 12px;
+  min-height: 3.1em;
+}
+.lesson-chart {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 256px;
+  text-align: center;
+  font-size: 13px;
+}
+.lesson-chart .keycolors {
+  min-height: 34px;
+}
+.practice-note {
+  font-size: 12.5px;
+  gap: 7px;
+  border-top: 1px solid var(--line2);
+  color: var(--text2);
+  padding: 11px 20px;
+  line-height: 1.45;
+}
+@media (max-width: 1030px) {
+  header > .rule,
+  .product {
+    display: none;
+  }
+  .tutorial {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: 15px;
+  }
+  .tutorial-index {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+  .practice-grid {
+    padding: 10px 14px 3px;
+    gap: 15px;
+  }
+  .practice-controls pre {
+    font-size: 12px;
+  }
+  .lesson {
+    padding: 26px 22px 17px;
+  }
+}
+@media (max-height: 750px) {
+  .tutorial-index {
+    top: 73px;
+    max-height: calc(100dvh - 89px);
+    padding-top: 14px;
+  }
+  .lesson-group {
+    margin-top: 14px;
+  }
+  .lesson-group button {
+    height: 34px;
+  }
+}
+@media (max-width: 860px) {
+  .tutorial {
+    display: block;
+    max-width: 790px;
+    padding-top: 16px;
+  }
+  .tutorial-index {
+    position: static;
+    padding: 8px 13px;
+    max-height: none;
+    margin-bottom: 14px;
+    border-radius: 11px;
+  }
+  .index-label,
+  #topic-list {
+    display: none;
+  }
+  #topic-list.index-open {
+    display: block;
+    margin: 12px 0;
+  }
+  .index-toggle {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    font-weight: 680;
+    color: var(--primary);
+  }
+  .index-toggle span {
+    color: var(--text2);
+    font-weight: 550;
+    margin-left: 7px;
+  }
+  .view-tabs {
+    gap: 0;
+    margin-left: 16px;
+  }
+  .view-tabs button {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 650px) {
+  .tutorial {
+    padding: 12px var(--pad) 22px;
+  }
+  .tutorial-index {
+    margin-bottom: 10px;
+    padding: 5px 9px;
+  }
+  .lesson {
+    padding: 22px 16px 12px;
+    border-radius: 11px;
+  }
+  .lesson .lesson-lead {
+    font-size: 15px;
+  }
+  .practice-grid,
+  .practice-grid.compare-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .practice-grid.compare-pair {
+    gap: 14px;
+  }
+  .practice {
+    margin-top: 18px;
+  }
+  .practice-title {
+    display: grid;
+    grid-template-columns: 18px auto;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+  .practice-title span {
+    grid-column: span 2;
+    padding-left: 0;
+    font-size: 13px;
+  }
+  .mode-heading {
+    margin-bottom: 10px;
+  }
+  .practice-controls {
+    padding: 0 2px;
+  }
+  .practice-controls pre {
+    margin-top: 12px;
+  }
+  .lesson-chart {
+    height: 228px;
+  }
+  .practice-note {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .lesson-subtitle {
+    margin-top: 22px;
+  }
+  .lesson h2,
+  .lesson caption {
+    font-size: 17px;
+  }
+  .lesson-steps li {
+    gap: 10px;
+  }
+  .lesson-steps li > span {
+    min-width: 23px;
+    height: 23px;
+  }
+  .lesson-steps p {
+    font-size: 14.5px;
+  }
+  .lesson-steps h3 {
+    font-size: 15.5px;
+  }
+  .lesson th,
+  .lesson td {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+  .lesson .open-example {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .lesson-pager button {
+    padding: 0 2px;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .view-tabs {
+    margin-left: 14px;
+  }
+  .view-tabs button {
+    font-size: 13px;
+    gap: 4px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 540px) {
+  .nav .examples {
+    font-size: 0;
+    gap: 0;
+    padding: 0 7px;
+    border: 0;
+    box-shadow: none;
+  }
+  .nav .examples svg:first-child {
+    display: block;
+  }
+  .nav .examples svg:last-child {
+    display: none;
+  }
+  .view-tabs {
+    margin-left: auto;
+  }
+  .view-tabs button {
+    padding: 0 10px;
+  }
+  .view-tabs svg {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .view-tabs button {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .nav .api,
+  .nav .examples,
+  .nav button {
+    padding: 0 5px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .practice-controls pre {
+    padding: 10px 8px;
+    font-size: 11px;
+  }
+}
+.lesson-illustration {
+  scroll-margin-top: 92px;
+  margin-top: 26px;
+}
+.symbol-choice {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+}
+.symbol-choice .select {
+  max-width: 100%;
+  font-size: 14px;
+}
+.symbol-preview {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 18px;
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.symbol-preview .art {
+  width: 100%;
+}
+.symbol-preview h3 {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.symbol-preview h3 span {
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--faint);
+  color: var(--primary);
+  border-radius: 6px;
+  padding: 3px 7px;
+}
+.symbol-preview p {
+  font-size: 14.5px;
+}
+.symbol-preview small {
+  display: block;
+  color: var(--sub);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+.symbol-preview pre {
+  grid-column: 1/-1;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  background: var(--editor);
+  color: #deebff;
+  font:
+    13px/1.7 Jet,
+    monospace;
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+@media (max-width: 650px) {
+  .symbol-preview {
+    display: block;
+    padding: 12px;
+  }
+  .symbol-preview .art {
+    width: 98px;
+    display: block;
+    margin: 0 auto 7px;
+  }
+  .symbol-preview pre {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .symbol-choice .select {
+    width: 100%;
+  }
+}

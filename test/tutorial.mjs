@@ -1,0 +1,170 @@
+import { chromium } from 'playwright'
+import assert from 'node:assert/strict'
+import { catalog, annotated } from '../src/catalog.js'
+import { lessons, processNotes } from '../src/lessons.js'
+import { examples } from '../src/examples.js'
+import { parseDeck } from '../src/deck.js'
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM || '/usr/bin/chromium',
+  args: ['--no-sandbox'],
+})
+const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+const app = process.env.APP_URL || 'http://127.0.0.1:3000/'
+const errors = []
+page.setDefaultTimeout(4000)
+page.on('pageerror', (e) => {
+  errors.push(e)
+  console.error(e.message)
+})
+const tab = (name) => page.getByRole('tab', { name, exact: true })
+const button = (name) => page.getByRole('button', { name, exact: true })
+const click = (name) => button(name).click()
+const heading = async (i) => page.getByRole('heading', { name: lessons[i].title, exact: true }).waitFor()
+const chart = (i) =>
+  page
+    .locator('.lesson canvas')
+    .nth(i || 0)
+    .evaluate((el) => el.toDataURL())
+const shot = (name) => page.screenshot({ path: 'release/' + name + '.png' })
+const fits = async (name) => {
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  assert.equal(overflow, 0, name + ' horizontal overflow ' + overflow)
+}
+try {
+  assert.equal(new Set(lessons.map((l) => l.id)).size, 10)
+  await page.goto(app)
+  await page.evaluate(() => document.fonts.ready)
+  const depth = page.locator('#editor-view').getByLabel('식각 깊이', { exact: true })
+  await depth.fill('0.63')
+  await page.getByLabel('공정 요청', { exact: true }).fill('내 작업')
+  await tab('사용법').click()
+  await heading(0)
+  await page.evaluate(() => document.fonts.ready)
+  assert.equal(await tab('사용법').getAttribute('aria-selected'), 'true')
+  assert.equal(await page.locator('.lesson-group button').count(), 10)
+  await shot('Tutorial')
+  const old = await chart()
+  const slider = page.getByRole('slider', { name: '식각 깊이' })
+  for (let i = 0; i < 5; i++) await slider.press('ArrowRight')
+  const deep = await chart()
+  assert.ok(old !== deep)
+  const line = page.locator('.practice pre')
+  assert.equal(await line.textContent(), 'etch dry material=silicon thickness=0.75 angle=88')
+  await click('습식')
+  assert.equal(await line.textContent(), 'etch wet material=silicon thickness=0.75')
+  assert.ok(deep !== (await chart()))
+  await click('실습 초기화')
+  assert.ok(old === (await chart()))
+  await page.locator('.lesson-pager .right').click()
+  await heading(1)
+  const pair = page.locator('.practice-flow [draggable]')
+  const normal = await chart()
+  await pair.first().dragTo(pair.last())
+  assert.ok(normal !== (await chart()))
+  assert.match(await page.locator('.practice-controls p').textContent(), /남아/)
+  await click('순서 바꾸기')
+  assert.ok(normal === (await chart()))
+  const picker = page.getByLabel('공정 그림 선택')
+  assert.equal(await picker.locator('option').count(), 35)
+  for (const item of catalog) {
+    await picker.selectOption(item.icon)
+    assert.equal(await page.locator('.symbol-preview pre').textContent(), annotated(item))
+    assert.equal(
+      await page.locator('.symbol-preview p').textContent(),
+      processNotes[item.icon].replaceAll('`', '')
+    )
+    assert.equal(await page.locator('.symbol-preview svg.art').count(), 1)
+  }
+  await click('단면 읽기와 비교')
+  await heading(3)
+  assert.ok((await chart(0)) !== (await chart(1)))
+  await click('다크 모드')
+  await fits('dark comparison')
+  await page.waitForTimeout(180)
+  await shot('tutorial-compare')
+  await click('라이트 모드')
+  console.log('Isolated dry/wet, depth, reset, drag and before/after previews OK')
+  const search = page.getByLabel('사용법 검색')
+  await search.fill('CMP')
+  await click('화학 기계 연마')
+  await picker.waitFor()
+  await page.waitForFunction(() => window.scrollY > 100)
+  assert.equal(await picker.inputValue(), 'plane')
+  await shot('tutorial-atlas')
+  const scroll = await page.evaluate(() => window.scrollY)
+  await tab('편집기').click()
+  await depth.waitFor()
+  await tab('사용법').click()
+  await picker.waitFor()
+  assert.equal(await picker.inputValue(), 'plane')
+  assert.ok(Math.abs((await page.evaluate(() => window.scrollY)) - scroll) < 2)
+  console.log('All 35 symbols, annotations and search by CMP OK')
+  await search.fill('unknown_keyword')
+  assert.equal(await page.locator('.lesson-group button').count(), 0)
+  await click('검색 지우기')
+  await search.fill('meshDEPTH')
+  await search.press('Enter')
+  await heading(6)
+  await search.fill('열산화 조건')
+  await click('실험 설계와 스윕')
+  await heading(7)
+  await click('편집기에서 예제 열기')
+  await click('취소')
+  await heading(7)
+  await tab('편집기').click()
+  await depth.waitFor()
+  assert.equal(await depth.inputValue(), '0.63')
+  assert.equal(await page.getByLabel('공정 요청', { exact: true }).inputValue(), '내 작업')
+  await click('실행 취소')
+  assert.equal(await depth.inputValue(), '0.5')
+  await click('다시 실행')
+  assert.equal(await depth.inputValue(), '0.63')
+  await tab('편집기').press('ArrowRight')
+  await heading(7)
+  await click('편집기에서 예제 열기')
+  await click('교체하기')
+  await page.getByRole('heading', { name: '건식 열산화', exact: true }).waitFor()
+  await click('실험 설계')
+  await click('변수 추가')
+  await click('변수 추가')
+  assert.equal(await page.locator('dialog tbody tr').count(), 18)
+  for (let i = 0; i < 3; i++) {
+    const v = await page.getByLabel('실험 값 ' + (i + 1)).inputValue()
+    assert.equal(v, lessons[7].rows[i][1].replaceAll('`', ''))
+  }
+  await click('닫기')
+  console.log(
+    'Search, topic recall, draft protection, undo/redo, example load and 18 DOE combinations OK'
+  )
+  for (const lesson of lessons) {
+    if (lesson.example)
+      assert.ok(parseDeck(examples.find((e) => e.id === lesson.example).code).steps.length > 0)
+    await page.goto(app + '#tutorial/' + lesson.id)
+    await heading(lessons.indexOf(lesson))
+    assert.equal(await page.locator('.lesson-steps li').count(), lesson.steps.length)
+    for (const width of [1024, 861, 720, 390, 320]) {
+      await page.setViewportSize({ width, height: 850 })
+      await fits(lesson.id + ' ' + width)
+      if (lesson.id === 'start' && width === 390) await shot('tutorial-phone')
+    }
+  }
+  await page.locator('.index-toggle').click()
+  await search.fill('언더컷')
+  await click('단면 읽기와 비교')
+  await heading(3)
+  await page.locator('.lesson-pager button').first().click()
+  await heading(2)
+  await page.goto(app + '#tutorial')
+  await page.reload()
+  await heading(0)
+  await tab('사용법').press('Home')
+  await page.locator('#editor-view').waitFor()
+  await tab('편집기').press('End')
+  await heading(0)
+  assert.deepEqual(errors, [])
+  console.log(
+    'All 10 topics, hash links, mobile contents, tab keyboard controls and 5 viewport widths OK'
+  )
+} finally {
+  await browser.close()
+}
