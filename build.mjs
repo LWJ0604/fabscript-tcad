@@ -21,7 +21,7 @@ const result = await build({
   ...opts,
   entryPoints: ['src/main.jsx'],
   outdir: 'dist',
-  loader: { '.woff2': 'dataurl' },
+  loader: { '.woff2': 'dataurl', '.svg': 'dataurl' },
   define: { LICENSES: JSON.stringify(licenses.join('\n\n')) },
 })
 const [script, style] = ['js', 'css'].map(

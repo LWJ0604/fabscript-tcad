@@ -33,7 +33,7 @@ with ZipFile(out / 'FabScript-Desktop.zip', 'w', ZIP_DEFLATED) as z:
         if file.is_file():
             z.write(file,'FabScript/'+str(file.relative_to(out)))
 with ZipFile(out / 'FabScript-Sources.zip', 'w', ZIP_DEFLATED) as z:
-    for file in [*Path('src').glob('*'),*Path('test').glob('*'),*Path('.').glob('*.go'),*map(Path,('go.mod','README.md','package.json','package-lock.json','build.mjs','package.py','build-desktop.sh','.prettierrc','.gitignore'))]:
+    for file in [*(p for p in Path('src').rglob('*') if p.is_file()),*Path('test').glob('*'),*Path('.').glob('*.go'),*map(Path,('go.mod','README.md','package.json','package-lock.json','build.mjs','package.py','build-desktop.sh','.prettierrc','.gitignore'))]:
         z.write(file,'VPStudio/'+str(file))
 for file in out.glob('*.zip'):
     with ZipFile(file) as z:
