@@ -2,6 +2,14 @@
 
 nanoHUB에서 사용할 Silvaco Victory Process 입력 덱을 편집하는 한국어 PC 도구입니다. 예제 22개와 공정·덱 기호 35개를 포함합니다. Silvaco나 nanoHUB가 배포하는 공식 제품은 아닙니다.
 
+## 다운로드
+
+최신 배포: **v2.1.2** · [최신 릴리스 페이지](https://github.com/LWJ0604/fabscript-tcad/releases/latest)
+
+- [PC 실행용 ZIP (Windows · macOS · Linux)](https://github.com/LWJ0604/fabscript-tcad/releases/download/v2.1.2/FabScript-2.1.2-Desktop.zip)
+- [설치 없이 여는 HTML](https://github.com/LWJ0604/fabscript-tcad/releases/download/v2.1.2/FabScript-2.1.2.html)
+- [전체 소스 ZIP](https://github.com/LWJ0604/fabscript-tcad/releases/download/v2.1.2/FabScript-2.1.2-Sources.zip)
+
 ## 시작하기
 
 - Windows 64비트에서는 FabScript.exe를 실행합니다. macOS는 Apple Silicon 또는 Intel용 압축을 풀고 FabScript.app을 엽니다. Linux x64는 FabScript-Linux-x64 파일을 실행합니다.
