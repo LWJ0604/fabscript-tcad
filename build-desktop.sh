@@ -18,8 +18,8 @@ for arch in arm64 amd64; do
 <key>CFBundleExecutable</key><string>FabScript</string>
 <key>CFBundleIdentifier</key><string>local.fabscript.editor</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>5</string>
-<key>CFBundleShortVersionString</key><string>2.1.2</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>2.1.3</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
 PLIST

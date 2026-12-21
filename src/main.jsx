@@ -11,8 +11,6 @@ import { catalog } from './catalog.js'
 import { parseDeck } from './deck.js'
 import { generate, providers } from './generate.js'
 import { Btn, I, Params } from './controls.jsx'
-import ndlLogo from './branding/ndl.svg'
-import kuLogo from './branding/korea-university.svg'
 import { Editor } from './editor.jsx'
 import { Modal, AddStep, Library, Settings, Review, mbText } from './dialogs.jsx'
 import './style.css'
@@ -302,10 +300,7 @@ function App() {
   return (
     <div class={'app' + (dark ? ' dark' : '') + (expanded ? ' expanded' : '')}>
       <header class={topic ? 'reading' : ''}>
-        <div class="brand brand-lockup">
-          <img class="brand-ndl" src={ndlLogo} alt="NDL Nano Device Lab" />
-          <img class="brand-ku" src={kuLogo} alt="고려대학교" />
-        </div>
+        <div class="brand">FabScript</div>
         <span class="rule" />
         <span class="product">Victory Process</span>
         <ViewTabs reading={!!topic} select={(guide) => openView(guide ? lastTopic.current : '')} />

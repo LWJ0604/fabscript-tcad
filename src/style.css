@@ -1676,17 +1676,3 @@ summary {
     bottom: auto;
   }
 }
-
-
-/* Keep the two original marks compact and legible in the editor and tutorial. */
-header .brand-lockup { gap: 9px; flex: 0 0 auto; }
-.brand-lockup img { display: block; object-fit: contain; }
-.brand-ndl { width: 63px; height: 33px; }
-.brand-ku { width: 22px; height: 29px; }
-.dark .brand-ndl { filter: invert(1); }
-.dark .brand-ku { background: #fff; border-radius: 3px; box-sizing: content-box; padding: 2px; }
-@media (max-width: 560px) {
-  header .brand-lockup { gap: 6px; }
-  .brand-ndl { width: 49px; height: 26px; }
-  .brand-ku { width: 17px; height: 23px; }
-}

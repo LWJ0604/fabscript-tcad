@@ -24,7 +24,7 @@ const click = async (name) => by(name).click()
 const stages = page.locator('.stage')
 const getCode = async () => {
   await click('복사')
-  const text = await page.evaluate(() => navigator.clipboard.readText())
+  const text = (await page.evaluate(() => navigator.clipboard.readText())).replace(/\r\n/g, '\n')
   return text
 }
 const source = async () =>
