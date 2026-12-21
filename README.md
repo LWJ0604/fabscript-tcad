@@ -2,7 +2,7 @@
 
 nanoHUB에서 사용할 Silvaco Victory Process 입력 덱을 편집하는 한국어 PC 도구입니다. 예제 22개와 공정·덱 기호 35개를 포함합니다. Silvaco나 nanoHUB가 배포하는 공식 제품은 아닙니다.
 
-공개 배포판(v2.1.3부터)은 FabScript 이름만 사용하며 대학·연구실 로고를 포함하지 않습니다. 이 도구는 독립적인 교육용 입력 덱 편집기이며, Silvaco Victory Process 실행 파일이나 라이선스를 제공하지 않습니다.
+이 도구는 독립적인 교육용 입력 덱 편집기이며, Silvaco Victory Process 실행 파일이나 라이선스를 제공하지 않습니다.
 
 ## 다운로드
 
